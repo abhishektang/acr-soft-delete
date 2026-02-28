@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  DOTNET_VERSION: '8.0.x'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore AcrSoftDelete.sln
+
+      - name: Build
+        run: dotnet build AcrSoftDelete.sln --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: |
+          dotnet test tests/AcrSoftDelete.Core.Tests/AcrSoftDelete.Core.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage
+
+      - name: Run function tests
+        run: |
+          dotnet test tests/AcrSoftDelete.Functions.Tests/AcrSoftDelete.Functions.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --verbosity normal
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: ./coverage

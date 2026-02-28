@@ -1,0 +1,16 @@
+{
+  "id": "sample-event-001",
+  "timestamp": "2026-01-15T10:30:00.0000000Z",
+  "action": "delete",
+  "target": {
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "digest": "sha256:a3ed95caeb02ffe68cdd9fd84406680ae93d633cb16422d00e8a7c22955b46d4",
+    "repository": "myapp/frontend",
+    "tag": "v1.2.3"
+  },
+  "request": {
+    "id": "req-7890",
+    "host": "myprod.azurecr.io",
+    "method": "DELETE"
+  }
+}
